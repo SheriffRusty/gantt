@@ -1126,7 +1126,7 @@ export default class Gantt {
         $.on(this.$svg, 'mousemove', '.bar-wrapper, .handle', (e) => {
             if (
                 this.bar_being_dragged === false &&
-                Math.abs((e.offsetX || e.layerX) - pos) > 10
+                Math.abs(e.clientX - pos) > 10
             )
                 this.bar_being_dragged = true;
         });
@@ -1149,7 +1149,7 @@ export default class Gantt {
 
             if (this.popup) this.popup.hide();
 
-            x_on_start = e.offsetX || e.layerX;
+            x_on_start = e.clientX;
 
             parent_bar_id = bar_wrapper.getAttribute('data-id');
             let ids;
@@ -1312,9 +1312,9 @@ export default class Gantt {
             }
         });
 
-        $.on(this.$svg, 'mousemove', (e) => {
+        document.addEventListener('mousemove', (e) => {
             if (!action_in_progress()) return;
-            const dx = (e.offsetX || e.layerX) - x_on_start;
+            const dx = e.clientX - x_on_start;
 
             bars.forEach((bar) => {
                 const $bar = bar.$bar;
@@ -1348,15 +1348,6 @@ export default class Gantt {
         });
 
         document.addEventListener('mouseup', () => {
-            is_dragging = false;
-            is_resizing_left = false;
-            is_resizing_right = false;
-            this.$container
-                .querySelector('.visible')
-                ?.classList?.remove?.('visible');
-        });
-
-        $.on(this.$svg, 'mouseup', (e) => {
             this.bar_being_dragged = null;
             bars.forEach((bar) => {
                 const $bar = bar.$bar;
@@ -1364,7 +1355,14 @@ export default class Gantt {
                 bar.date_changed();
                 bar.compute_progress();
                 bar.set_action_completed();
+                $bar.finaldx = 0;
             });
+            is_dragging = false;
+            is_resizing_left = false;
+            is_resizing_right = false;
+            this.$container
+                .querySelector('.visible')
+                ?.classList?.remove?.('visible');
         });
 
         this.bind_bar_progress();

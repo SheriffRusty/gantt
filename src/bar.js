@@ -538,18 +538,22 @@ export default class Bar {
 
     compute_start_end_date() {
         const bar = this.$bar;
-        const x_in_units = bar.getX() / this.gantt.config.column_width;
-        let new_start_date = date_utils.add(
-            this.gantt.gantt_start,
-            x_in_units * this.gantt.config.step,
-            this.gantt.config.unit,
+        const days_per_column = date_utils.convert_scales(
+            this.gantt.config.view_mode.step,
+            'day',
         );
-
-        const width_in_units = bar.getWidth() / this.gantt.config.column_width;
+        const px_per_day = this.gantt.config.column_width / days_per_column;
+        const x_days = Math.round(bar.getX() / px_per_day);
+        const width_days = Math.max(1, Math.round(bar.getWidth() / px_per_day));
+        const new_start_date = date_utils.add(
+            this.gantt.gantt_start,
+            x_days,
+            'day',
+        );
         const new_end_date = date_utils.add(
             new_start_date,
-            width_in_units * this.gantt.config.step,
-            this.gantt.config.unit,
+            width_days,
+            'day',
         );
 
         return { new_start_date, new_end_date };
