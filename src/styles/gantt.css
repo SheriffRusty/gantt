@@ -1,13 +1,14 @@
 @import './themes.css';
 
 .gantt-container {
-    line-height: 14.5px;
+    line-height: 1.45;
     position: relative;
     overflow: auto;
-    font-size: 12px;
+    font-family: Verdana, Geneva, sans-serif;
+    font-size: 13px;
     height: var(--gv-grid-height);
     width: 100%;
-    border-radius: 8px;
+    border-radius: 2px;
     isolation: isolate;
 
     & .popup-wrapper {
@@ -17,15 +18,15 @@
         background: var(--g-header-background);
         box-shadow: 0px 10px 24px -3px rgba(0, 0, 0, 0.2);
         padding: 10px;
-        border-radius: 5px;
+        border-radius: 2px;
         width: max-content;
         z-index: 1000;
 
         & .title {
             margin-bottom: 2px;
-            color: var(--g-text-dark);
+            color: var(--g-bar-color);
             font-size: 0.85rem;
-            font-weight: 650;
+            font-weight: 700;
             line-height: 15px;
         }
 
@@ -56,14 +57,14 @@
             }
 
             &:first-child {
-                border-top-left-radius: 4px;
-                border-bottom-left-radius: 4px;
+                border-top-left-radius: 2px;
+                border-bottom-left-radius: 2px;
             }
 
             &:last-child {
                 border-right: none;
-                border-top-right-radius: 4px;
-                border-bottom-right-radius: 4px;
+                border-top-right-radius: 2px;
+                border-bottom-right-radius: 2px;
             }
         }
     }
@@ -107,9 +108,9 @@
     & .upper-text {
         position: absolute;
         width: fit-content;
-        font-weight: 500;
+        font-weight: 700;
         font-size: 14px;
-        color: var(--g-text-dark);
+        color: var(--g-bar-color);
         height: calc(var(--gv-lower-header-height) * 0.66);
     }
 
@@ -142,7 +143,7 @@
         transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
         transition-duration: 150ms;
         background-color: var(--g-actions-background);
-        border-radius: 0.5rem;
+        border-radius: 2px;
         border: none;
         padding: 5px 8px;
         color: var(--g-text-dark);
@@ -173,7 +174,7 @@
 
     & .date-range-highlight {
         background-color: var(--g-progress-color);
-        border-radius: 12px;
+        border-radius: 2px;
         height: calc(var(--gv-lower-header-height) - 6px);
         top: calc(var(--gv-upper-header-height) + 5px);
         position: absolute;
@@ -196,7 +197,7 @@
     & .current-date-highlight {
         background: var(--g-today-highlight);
         color: var(--g-text-light);
-        border-radius: 5px;
+        border-radius: 2px;
     }
 
     & .holiday-label {
@@ -206,7 +207,7 @@
         opacity: 0;
         z-index: 1000;
         background: var(--g-weekend-label-color);
-        border-radius: 5px;
+        border-radius: 2px;
         padding: 2px 5px;
 
         &.show {
@@ -223,10 +224,10 @@
             left: 8px;
             top: calc(var(--gv-grid-height) - 60px);
             background-color: var(--g-actions-background);
-            color: var(--g-text-light);
+            color: var(--g-text-dark);
             border: none;
             padding: 8px;
-            border-radius: 3px;
+            border-radius: 2px;
         }
     }
 
@@ -277,7 +278,7 @@
 
     & .bar-progress {
         fill: var(--g-progress-color);
-        border-radius: 4px;
+        border-radius: 2px;
     }
 
     & .bar-expected-progress {
@@ -291,14 +292,14 @@
         stroke-dasharray: 5;
 
         & ~ .bar-label {
-            fill: var(--g-text-light);
+            fill: var(--g-text-dark);
         }
     }
 
     & .bar-label {
-        fill: var(--g-text-dark);
+        fill: var(--g-text-light);
         dominant-baseline: central;
-        font-family: Helvetica;
+        font-family: Verdana, Geneva, sans-serif;
         font-size: 13px;
         font-weight: 400;
 
@@ -328,7 +329,7 @@
 
         & .bar {
             outline: 1px solid var(--g-row-border-color);
-            border-radius: 3px;
+            border-radius: 2px;
         }
 
         &:hover {

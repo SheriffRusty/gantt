@@ -110,7 +110,7 @@ const DEFAULT_VIEW_MODES = [
 const DEFAULT_OPTIONS = {
     arrow_curve: 5,
     auto_move_label: false,
-    bar_corner_radius: 3,
+    bar_corner_radius: 2,
     bar_height: 30,
     container_height: 'auto',
     column_width: null,

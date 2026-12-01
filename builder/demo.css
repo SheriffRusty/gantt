@@ -19,10 +19,10 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #ddd;
+    background-color: #e3e3e3;
     -webkit-transition: 0.2s;
     transition: 0.2s;
-    border: 1px solid #37352f;
+    border: 1px solid #575756;
     scale: 0.75;
 }
 
@@ -39,8 +39,8 @@
 }
 
 input:checked + .slider {
-    background-color: #7c7c7c;
-    border-color: #7c7c7c;
+    background-color: #1e22aa;
+    border-color: #1e22aa;
 }
 
 input:focus + .slider {
@@ -66,18 +66,18 @@ input:checked + .slider:before {
 }
 
 .selected {
-    border: 1.5px solid black !important;
+    border: 1.5px solid #1e22aa !important;
 }
 
 .button {
     background: white;
-    border: 1px dotted black;
-    border-radius: 3px;
+    border: 1px solid #d9d9d9;
+    border-radius: 2px;
 }
 
 .button:hover {
-    background: #f4f5f6;
-    border: 1px dotted black;
+    background: #f4f4f4;
+    border: 1px solid #d9d9d9;
 }
 
 .button div {
@@ -109,7 +109,7 @@ input:checked + .slider:before {
     padding-right: 1.1428571em;
     padding-bottom: 0.8571429em;
     padding-left: 1.1428571em;
-    background: #1f2937;
-    color: #e5e7eb;
-    border-radius: 3px;
+    background: #f4f4f4;
+    color: #000000;
+    border-radius: 2px;
 }
